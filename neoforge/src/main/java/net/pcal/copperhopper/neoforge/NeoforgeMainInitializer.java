@@ -161,15 +161,16 @@ public class NeoforgeMainInitializer {
         // --- Minecart Entity ---
         DeferredRegister<EntityType<?>> entityTypes = DeferredRegister.create(Registries.ENTITY_TYPE, NS);
         final ResourceKey<EntityType<?>> minecartResourceKey = ResourceKey.create(Registries.ENTITY_TYPE, COHO_MINECART_ENTITY_TYPE_ID);
-        entityTypes.register("copper_hopper_minecart",
-                () -> EntityType.Builder.<CohoMinecartEntity>of(CohoMinecartEntity::new, MobCategory.MISC)
-                        .sized(0.98f, 0.7f)
-                        .build(minecartResourceKey));
+        final DeferredHolder<EntityType<?>, EntityType<CohoMinecartEntity>> minecartType =
+                entityTypes.register("copper_hopper_minecart",
+                        () -> EntityType.Builder.<CohoMinecartEntity>of(CohoMinecartEntity::new, MobCategory.MISC)
+                                .sized(0.98f, 0.7f)
+                                .build(minecartResourceKey));
 
         // --- Minecart Item ---
         final ResourceKey<Item> cartItemResourceKey = ResourceKey.create(Registries.ITEM, COHO_MINECART_ITEM_ID);
         items.register("copper_hopper_minecart",
-                () -> new CohoMinecartItem(new Item.Properties().stacksTo(1).setId(cartItemResourceKey)));
+                () -> new CohoMinecartItem(minecartType.get(), new Item.Properties().stacksTo(1).setId(cartItemResourceKey)));
 
         // Commit all deferred registers to the mod event bus
         blocks.register(modBus);

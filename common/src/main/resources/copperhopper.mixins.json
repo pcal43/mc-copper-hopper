@@ -4,8 +4,7 @@
   "package": "net.pcal.copperhopper.common.mixins",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "HopperBlockEntityMixin",
-    "MinecartItemMixin"
+    "HopperBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -52,14 +52,6 @@ public class CohoMinecartEntity extends MinecartHopper implements WorldlyContain
         super(entityType, world);
     }
 
-    public CohoMinecartEntity(Level world, double x, double y, double z, EntityType<? extends CohoMinecartEntity> type) {
-        super(mod().getMinecartEntityType(), world);
-        super.xo = x;
-        super.yo = y;
-        super.zo = z;
-        super.setPos(x, y, z);
-    }
-
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory) {
         return new CohoScreenHandler(syncId, playerInventory, this);

@@ -142,8 +142,8 @@ public class FabricMainInitializer implements ModInitializer {
                     sized(0.98f, 0.7f).build(minecartResourceKey);
             // ??? dimensions(EntityDimensions.fixed(0.98f, 0.7f)).build(); //??????
             final ResourceKey<Item> cartItemResourceKey = ResourceKey.create(Registries.ITEM, CohoMod.COHO_MINECART_ITEM_ID);
-            final CohoMinecartItem cohoMinecartItem = new CohoMinecartItem(new Item.Properties().stacksTo(1).setId(cartItemResourceKey));
             register(BuiltInRegistries.ENTITY_TYPE, COHO_MINECART_ENTITY_TYPE_ID, minecartType);
+            final CohoMinecartItem cohoMinecartItem = new CohoMinecartItem(minecartType, new Item.Properties().stacksTo(1).setId(cartItemResourceKey));
             register(BuiltInRegistries.ITEM, COHO_MINECART_ITEM_ID, cohoMinecartItem);
             CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS)
                     .register(entries -> {

@@ -25,10 +25,12 @@
 package net.pcal.copperhopper.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
+import net.minecraft.core.WritableRegistry;
 import net.pcal.copperhopper.common.CohoScreen;
 
 import static net.pcal.copperhopper.common.CohoMod.mod;
@@ -41,8 +43,9 @@ public class FabricClientInitializer implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(mod().getScreenHandlerType(), CohoScreen::new);
-        EntityRendererRegistry.register(mod().getMinecartEntityType(),
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+                mod().getScreenHandlerType(), CohoScreen::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, mod().getMinecartEntityType(),
                 ctx -> new MinecartRenderer(ctx, ModelLayers.HOPPER_MINECART));
     }
 }

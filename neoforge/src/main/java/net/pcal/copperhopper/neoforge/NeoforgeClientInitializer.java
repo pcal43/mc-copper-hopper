@@ -24,19 +24,30 @@
 
 package net.pcal.copperhopper.neoforge;
 
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MinecartRenderer;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.inventory.HopperMenu;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.pcal.copperhopper.common.CohoScreen;
 
-import static net.pcal.copperhopper.common.CohoMod.mod;
+import static net.pcal.copperhopper.common.CohoMod.COHO_MINECART_ENTITY_TYPE_ID;
+import static net.pcal.copperhopper.common.CohoMod.COHO_SCREEN_ID;
 
 @EventBusSubscriber(modid = "copperhopper", value = Dist.CLIENT)
 public class NeoforgeClientInitializer {
 
     @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(mod().getScreenHandlerType(), CohoScreen::new);
+    public static void onRegisterClientRegistries(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, COHO_SCREEN_ID,
+                () -> (MenuScreens.ScreenConstructor<HopperMenu, CohoScreen>) CohoScreen::new);
+        event.register(ClientRegistries.ENTITY_RENDERER, COHO_MINECART_ENTITY_TYPE_ID,
+                () -> (EntityRendererProvider<AbstractMinecart>) ctx -> new MinecartRenderer(ctx, ModelLayers.HOPPER_MINECART));
     }
 }

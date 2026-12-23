@@ -25,8 +25,8 @@
 package net.pcal.copperhopper.common;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -45,10 +45,10 @@ public class CohoScreen extends HopperScreen {
     }
 
     @Override
-    public void extractBackground(final GuiGraphicsExtractor context, final int mouseX, final int mouseY, final float a) {
+    public void extractBackground(final GuiGraphicsExtractor context) {
+        super.extractBackground(context);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-        // FIXME? RenderType here is new in 1.21.3.  Seems to work but no idea if it's correct.
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
     }
 }

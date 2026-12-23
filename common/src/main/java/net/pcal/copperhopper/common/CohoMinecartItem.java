@@ -24,7 +24,7 @@
 
 package net.pcal.copperhopper.common;
 
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.MinecartItem;
 
@@ -35,7 +35,7 @@ import net.minecraft.world.item.MinecartItem;
  */
 public class CohoMinecartItem extends MinecartItem {
 
-    public CohoMinecartItem(Item.Properties settings) {
-        super(EntityTypes.HOPPER_MINECART, settings);
+    public CohoMinecartItem(EntityType<? extends CohoMinecartEntity> entityType, Item.Properties settings) {
+        super(settings.spawns(entityType));
     }
 }
